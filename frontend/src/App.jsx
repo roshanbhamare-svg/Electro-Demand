@@ -18,14 +18,12 @@ function App() {
   
   const [historicalData, setHistoricalData] = useState(null);
   const [forecastData, setForecastData] = useState(null);
-  const [generatedTime, setGeneratedTime] = useState(null);
 
   const handleFileChange = (e) => {
     const selected = e.target.files[0];
     if (selected) {
       setFile(selected);
       setError(null);
-      setForecastData(null);
       
       Papa.parse(selected, {
         header: true,
@@ -60,13 +58,12 @@ function App() {
 
   const handleGenerateForecast = async () => {
     if (!file) {
-      setError("Please upload a CSV file first.");
+      setError("Please select a CSV file.");
       return;
     }
 
     setLoading(true);
     setError(null);
-    setForecastData(null);
 
     const formData = new FormData();
     formData.append('file', file);
@@ -84,20 +81,21 @@ function App() {
       }
 
       setForecastData(data.forecast);
-      
-      const now = new Date();
-      const month = now.toLocaleString('en-US', { month: 'short' });
-      const day = now.getDate();
-      const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-      setGeneratedTime(`${month} ${day}, ${time}`);
     } catch (err) {
       setError(err.message === "Failed to fetch" 
-        ? "Failed to fetch. Make sure your FastAPI backend is running on port 8000." 
+        ? "Failed to connect to backend on port 8000." 
         : err.message
       );
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleStartOver = () => {
+    setFile(null);
+    setHistoricalData(null);
+    setForecastData(null);
+    setError(null);
   };
 
   const getChartData = () => {
@@ -137,78 +135,138 @@ function App() {
 
   const chartData = getChartData();
 
+  // Styles
+  const bgDark = '#121212';
+  const bgPanel = '#1e1e1e';
+  const textWhite = '#ffffff';
+  const electricBlue = '#007bff';
+  
   return (
-    <div style={{ fontFamily: 'Arial, sans-serif', padding: '20px', maxWidth: '900px' }}>
-      <h1>ElectroDemand AI - Basic Test UI</h1>
+    <div style={{ 
+      minHeight: '100vh', 
+      backgroundColor: bgDark, 
+      color: textWhite, 
+      fontFamily: 'Arial, sans-serif',
+      padding: '40px 20px',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      boxSizing: 'border-box'
+    }}>
       
-      <div style={{ marginBottom: '20px', padding: '10px', border: '1px solid #ccc' }}>
-        <h3>1. Upload CSV Data</h3>
-        <input type="file" accept=".csv" onChange={handleFileChange} />
-        <br /><br />
-        <button onClick={handleGenerateForecast} disabled={loading || !file}>
-          {loading ? "Processing..." : "Generate Forecast"}
-        </button>
+      {/* Header */}
+      <div style={{ width: '100%', maxWidth: '800px', marginBottom: '40px', textAlign: 'center' }}>
+        <h1 style={{ color: electricBlue, margin: 0, fontSize: '36px', letterSpacing: '2px', textTransform: 'uppercase', fontWeight: '900' }}>
+          electro-demand
+        </h1>
       </div>
 
-      {error && (
-        <div style={{ color: 'red', marginBottom: '20px' }}>
-          <strong>Error: </strong> {error}
-        </div>
-      )}
+      <div style={{ width: '100%', maxWidth: '800px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        
+        {/* VIEW 1: UPLOAD AREA */}
+        {!forecastData && (
+          <div style={{ width: '100%', maxWidth: '500px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            
+            <label style={{ 
+              width: '100%', 
+              border: `2px dashed ${electricBlue}`, 
+              borderRadius: '12px', 
+              padding: '60px 20px', 
+              display: 'flex', 
+              flexDirection: 'column', 
+              alignItems: 'center', 
+              cursor: 'pointer',
+              backgroundColor: bgPanel,
+              boxSizing: 'border-box'
+            }}>
+              <input 
+                type="file" 
+                style={{ display: 'none' }} 
+                accept=".csv" 
+                onChange={handleFileChange} 
+              />
+              <span style={{ fontSize: '18px', fontWeight: 'bold', color: textWhite, textAlign: 'center' }}>
+                {file ? file.name : "Click or Drag to Upload CSV"}
+              </span>
+              <span style={{ fontSize: '14px', color: '#aaaaaa', marginTop: '10px' }}>
+                {file ? "Ready to predict" : "Historical data format"}
+              </span>
+            </label>
 
-      {forecastData && (
-        <div>
-          <h3>2. Forecast Results</h3>
-          <table border="1" cellPadding="10" style={{ borderCollapse: 'collapse', marginBottom: '40px' }}>
-            <thead>
-              <tr>
-                <th>Timestamp</th>
-                <th>Predicted Demand (MW)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {forecastData.map((item, idx) => (
-                <tr key={idx}>
-                  <td>{item.timestamp}</td>
-                  <td>{item.predicted_demand_mw.toFixed(2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            {error && (
+              <div style={{ marginTop: '20px', color: '#ff4d4d', fontWeight: 'bold' }}>
+                {error}
+              </div>
+            )}
 
-          <div style={{ border: '1px solid #ccc', padding: '20px' }}>
-            <h3 style={{ textAlign: 'center', marginTop: 0 }}>Live Grid Forecast (Generated: {generatedTime})</h3>
-            <div style={{ width: '100%', height: '400px' }}>
+            <button 
+              onClick={handleGenerateForecast} 
+              disabled={loading || !file}
+              style={{
+                marginTop: '30px',
+                width: '100%',
+                backgroundColor: (loading || !file) ? '#333333' : electricBlue,
+                color: (loading || !file) ? '#888888' : textWhite,
+                border: 'none',
+                padding: '16px',
+                fontSize: '18px',
+                fontWeight: 'bold',
+                borderRadius: '8px',
+                cursor: (loading || !file) ? 'not-allowed' : 'pointer'
+              }}
+            >
+              {loading ? "Processing Data..." : "Predict Next 6 Hours"}
+            </button>
+          </div>
+        )}
+
+        {/* VIEW 2: RESULTS AREA */}
+        {forecastData && (
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'column' }}>
+            
+            {/* Chart Area */}
+            <div style={{ 
+              width: '100%', 
+              height: '450px', 
+              backgroundColor: bgPanel, 
+              borderRadius: '12px', 
+              padding: '20px', 
+              marginBottom: '30px',
+              boxSizing: 'border-box'
+            }}>
               <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 40 }}>
-                  <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.5} />
+                <ComposedChart data={chartData} margin={{ top: 20, right: 30, left: 10, bottom: 20 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#333333" vertical={false} />
                   
                   <XAxis 
                     dataKey="displayTime" 
-                    tick={{ fontSize: 11 }}
-                    tickMargin={10}
-                    angle={-45}
-                    textAnchor="end"
-                    label={{ value: 'Time', position: 'insideBottom', offset: -30 }}
+                    tick={{ fill: '#aaaaaa', fontSize: 12 }}
+                    tickMargin={12}
+                    axisLine={{ stroke: '#555555' }}
                   />
                   
                   <YAxis 
                     domain={['auto', 'auto']}
-                    tick={{ fontSize: 11 }}
-                    label={{ value: 'Demand (MW)', angle: -90, position: 'insideLeft', offset: -5 }}
+                    tick={{ fill: '#aaaaaa', fontSize: 12 }}
+                    axisLine={{ stroke: '#555555' }}
+                    tickLine={{ stroke: '#555555' }}
                   />
                   
-                  <Tooltip />
-                  <Legend verticalAlign="top" height={36} />
+                  <Tooltip 
+                    contentStyle={{ backgroundColor: '#222222', border: '1px solid #444444', borderRadius: '8px' }}
+                    itemStyle={{ color: '#ffffff' }}
+                  />
+                  
+                  <Legend wrapperStyle={{ paddingTop: '10px' }} />
                   
                   <Line 
                     type="monotone" 
                     dataKey="historical" 
-                    name="Historical Demand (Past 48 Hrs)" 
+                    name="Historical (Past 48 Hrs)" 
                     stroke="#1f77b4" 
-                    strokeWidth={2} 
+                    strokeWidth={3} 
                     dot={false}
-                    activeDot={{ r: 5 }}
+                    activeDot={{ r: 6, fill: '#1f77b4' }}
                     isAnimationActive={false}
                   />
                   
@@ -217,17 +275,82 @@ function App() {
                     dataKey="forecast" 
                     name="Forecast (Next 6 Hrs)" 
                     stroke="#ff7f0e" 
-                    strokeWidth={2} 
-                    dot={{ r: 4, fill: '#ff7f0e' }}
-                    activeDot={{ r: 5 }}
+                    strokeWidth={3} 
+                    dot={{ r: 5, fill: '#ff7f0e', strokeWidth: 0 }}
+                    activeDot={{ r: 7 }}
                     isAnimationActive={false}
                   />
                 </ComposedChart>
               </ResponsiveContainer>
             </div>
+
+            {/* Data Table */}
+            <div style={{ 
+              width: '100%', 
+              backgroundColor: bgPanel, 
+              borderRadius: '12px', 
+              overflow: 'hidden', 
+              marginBottom: '30px' 
+            }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+                <thead style={{ backgroundColor: '#2a2a2a' }}>
+                  <tr>
+                    <th style={{ padding: '16px', color: '#aaaaaa', fontSize: '14px', textTransform: 'uppercase' }}>Future Timestamp</th>
+                    <th style={{ padding: '16px', color: '#aaaaaa', fontSize: '14px', textTransform: 'uppercase', textAlign: 'right' }}>Predicted Demand (MW)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {forecastData.map((item, idx) => (
+                    <tr key={idx} style={{ borderTop: '1px solid #333333' }}>
+                      <td style={{ padding: '16px', fontFamily: 'monospace' }}>{item.timestamp}</td>
+                      <td style={{ padding: '16px', fontFamily: 'monospace', textAlign: 'right', color: electricBlue, fontWeight: 'bold' }}>
+                        {item.predicted_demand_mw.toFixed(2)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Start Over Button */}
+            <button 
+              onClick={handleStartOver}
+              style={{
+                alignSelf: 'center',
+                backgroundColor: 'transparent',
+                border: `2px solid #444444`,
+                color: '#cccccc',
+                padding: '12px 30px',
+                fontSize: '16px',
+                fontWeight: 'bold',
+                borderRadius: '8px',
+                cursor: 'pointer'
+              }}
+              onMouseOver={(e) => { e.target.style.borderColor = electricBlue; e.target.style.color = electricBlue; }}
+              onMouseOut={(e) => { e.target.style.borderColor = '#444444'; e.target.style.color = '#cccccc'; }}
+            >
+              Upload New File
+            </button>
+
           </div>
-        </div>
-      )}
+        )}
+
+      </div>
+
+      {/* Footer */}
+      <div style={{ 
+        marginTop: 'auto', 
+        paddingTop: '60px', 
+        paddingBottom: '20px',
+        color: '#555555', 
+        fontSize: '14px', 
+        letterSpacing: '2px', 
+        textTransform: 'uppercase',
+        fontWeight: 'bold'
+      }}>
+        electro-demand
+      </div>
+
     </div>
   );
 }
