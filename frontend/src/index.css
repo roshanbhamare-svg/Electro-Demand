@@ -1,0 +1,5 @@
+/* Basic CSS for simple structure, no tailwind */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
