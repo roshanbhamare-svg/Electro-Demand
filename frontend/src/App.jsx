@@ -217,6 +217,67 @@ function App() {
             >
               {loading ? "Processing Data..." : "Predict Next 6 Hours"}
             </button>
+
+            {/* Sample CSV Data */}
+            <div style={{
+              marginTop: '50px',
+              width: '100%',
+              backgroundColor: bgPanel,
+              borderRadius: '12px',
+              padding: '20px',
+              boxSizing: 'border-box',
+              border: '1px solid #333333'
+            }}>
+              <h3 style={{ color: electricBlue, marginTop: 0, marginBottom: '12px', fontSize: '15px', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                Sample CSV Structure
+              </h3>
+              <p style={{ color: '#aaaaaa', fontSize: '13px', marginBottom: '16px', lineHeight: '1.5' }}>
+                Your dataset must contain historical timestamps and energy demand values. The backend will automatically detect columns named <strong>timestamp</strong>, <strong>datetime</strong>, <strong>date</strong> and <strong>demand</strong>, <strong>nat_demand</strong>, etc.
+              </p>
+              <div style={{ overflowX: 'auto', borderRadius: '6px', border: '1px solid #333333' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
+                  <thead style={{ backgroundColor: '#2a2a2a' }}>
+                    <tr>
+                      <th style={{ padding: '10px 12px', color: '#dddddd', borderBottom: '1px solid #444444', fontWeight: 'bold' }}>datetime</th>
+                      <th style={{ padding: '10px 12px', color: '#dddddd', borderBottom: '1px solid #444444', fontWeight: 'bold' }}>nat_demand</th>
+                      <th style={{ padding: '10px 12px', color: '#dddddd', borderBottom: '1px solid #444444', fontWeight: 'bold' }}>temperature</th>
+                      <th style={{ padding: '10px 12px', color: '#dddddd', borderBottom: '1px solid #444444', fontWeight: 'bold' }}>humidity</th>
+                      <th style={{ padding: '10px 12px', color: '#dddddd', borderBottom: '1px solid #444444', fontWeight: 'bold' }}>wind_speed</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>2024-03-29 00:00:00</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: electricBlue }}>1140.50</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>22.5</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>65</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>15.2</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>2024-03-29 01:00:00</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: electricBlue }}>1080.20</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>21.0</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>70</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>12.0</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>2024-03-29 02:00:00</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: electricBlue }}>1030.15</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>19.5</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>75</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>10.5</td>
+                    </tr>
+                    <tr>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: '#aaaaaa' }}>2024-03-29 03:00:00</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: electricBlue }}>960.80</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: '#aaaaaa' }}>18.0</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: '#aaaaaa' }}>80</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: '#aaaaaa' }}>8.0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         )}
 
