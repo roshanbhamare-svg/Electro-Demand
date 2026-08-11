@@ -69,7 +69,8 @@ function App() {
     formData.append('file', file);
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/predict', {
+      const API_URL = import.meta.env.VITE_API_URL || 'https://electro-demand.onrender.com';
+      const response = await fetch(`${API_URL}/predict`, {
         method: 'POST',
         body: formData,
       });
@@ -83,7 +84,7 @@ function App() {
       setForecastData(data.forecast);
     } catch (err) {
       setError(err.message === "Failed to fetch" 
-        ? "Failed to connect to backend on port 8000." 
+        ? "Network error: The backend is unreachable (it may be sleeping or restarting)." 
         : err.message
       );
     } finally {
@@ -176,7 +177,7 @@ function App() {
               flexDirection: 'column', 
               alignItems: 'center', 
               cursor: 'pointer',
-              backgroundColor: bgPanel,
+              backgroundColor: '#e5e7eb', // Greyish white / light grey
               boxSizing: 'border-box'
             }}>
               <input 
@@ -185,10 +186,10 @@ function App() {
                 accept=".csv" 
                 onChange={handleFileChange} 
               />
-              <span style={{ fontSize: '18px', fontWeight: 'bold', color: textWhite, textAlign: 'center' }}>
+              <span style={{ fontSize: '18px', fontWeight: 'bold', color: '#111827', textAlign: 'center' }}>
                 {file ? file.name : "Click or Drag to Upload CSV"}
               </span>
-              <span style={{ fontSize: '14px', color: '#aaaaaa', marginTop: '10px' }}>
+              <span style={{ fontSize: '14px', color: '#4b5563', marginTop: '10px', fontWeight: 'bold' }}>
                 {file ? "Ready to predict" : "Historical data format"}
               </span>
             </label>
@@ -205,8 +206,8 @@ function App() {
               style={{
                 marginTop: '30px',
                 width: '100%',
-                backgroundColor: (loading || !file) ? '#333333' : electricBlue,
-                color: (loading || !file) ? '#888888' : textWhite,
+                backgroundColor: (loading || !file) ? '#333333' : '#e5e7eb',
+                color: (loading || !file) ? '#888888' : '#111827',
                 border: 'none',
                 padding: '16px',
                 fontSize: '18px',
@@ -248,28 +249,28 @@ function App() {
                   <tbody>
                     <tr>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>2024-03-29 00:00:00</td>
-                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: electricBlue }}>1140.50</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: electricBlue, fontWeight: 'bold' }}>1140.50</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>22.5</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>65</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>15.2</td>
                     </tr>
                     <tr>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>2024-03-29 01:00:00</td>
-                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: electricBlue }}>1080.20</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: electricBlue, fontWeight: 'bold' }}>1080.20</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>21.0</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>70</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>12.0</td>
                     </tr>
                     <tr>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>2024-03-29 02:00:00</td>
-                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: electricBlue }}>1030.15</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: electricBlue, fontWeight: 'bold' }}>1030.15</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>19.5</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>75</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', borderBottom: '1px solid #333333', color: '#aaaaaa' }}>10.5</td>
                     </tr>
                     <tr>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: '#aaaaaa' }}>2024-03-29 03:00:00</td>
-                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: electricBlue }}>960.80</td>
+                      <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: electricBlue, fontWeight: 'bold' }}>960.80</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: '#aaaaaa' }}>18.0</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: '#aaaaaa' }}>80</td>
                       <td style={{ padding: '10px 12px', fontFamily: 'monospace', color: '#aaaaaa' }}>8.0</td>
