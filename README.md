@@ -8,6 +8,10 @@ This repository tracks the evolution from a baseline single-step predictor to a 
 
 **[electro-demand.vercel.app](https://electro-demand.vercel.app/)**
 
+## Model Evolution Journey 
+
+https://docs.google.com/document/d/1b5y6JmNsDuAX6UwApmOi9ge029ZHgj19OQucRFnrXzI/edit?usp=sharing
+
 ## 🚀 Key Features
 
 - **Expert-Tuned GRU Architecture** — The final production model utilizes a Gated Recurrent Unit (GRU) enhanced with a direct MLP head and skip connections, offering superior parameter efficiency compared to standard LSTMs.
