@@ -163,6 +163,12 @@ async def predict(file: UploadFile = File(...)):
         df['timestamp'] = pd.to_datetime(df['timestamp'])
         df = df.sort_values('timestamp')
         df = df.drop_duplicates(subset=['timestamp'])
+        
+        # Optimization: Only keep the last 300 rows to speed up processing.
+        # We need 72 for the window + 168 for the max lag/rolling = 240 rows minimum.
+        if len(df) > 300:
+            df = df.iloc[-300:].copy()
+            
         df = df.ffill().bfill()
         
         if 'nat_demand' in df.columns:
